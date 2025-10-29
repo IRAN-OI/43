@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+    <style>
+/* Tooltip برای کارت‌های آماری */
+.stats-card {
+    position: relative;
+}
+
+.stats-card .tooltip-text {
+    visibility: hidden;
+    opacity: 0;
+    width: 200px;
+    background-color: rgba(0, 0, 0, 0.9);
+    color: #fff;
+    text-align: center;
+    border-radius: 6px;
+    padding: 8px;
+    position: absolute;
+    z-index: 1000;
+    bottom: 125%;
+    left: 50%;
+    margin-left: -100px;
+    transition: opacity 0.3s, visibility 0.3s;
+    font-size: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.stats-card .tooltip-text::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: rgba(0, 0, 0, 0.9) transparent transparent transparent;
+}
+
+.stats-card:hover .tooltip-text {
+    visibility: visible;
+    opacity: 1;
+}
+</style>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحلیل Open Interest بازار</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 تحلیل Open Interest کل بازار</h1>
+            <p class="subtitle">تحلیل جریان پول هوشمند </p>
+        </header>
+        <section class="stats-container">
+            <!-- OI خرید -->
+            <div class="stat-box" data-tooltip="میانگین وزنی وضعیت خرید حقیقی‌ها و حقوقی‌ها بر اساس حجم معاملات">
+                <h3>OI خرید</h3>
+                <p id="buyOI" class="stat-value">...</p>
+                <p id="buyChange" class="stat-change">...</p>
+            </div>
+
+            <!-- OI فروش -->
+            <div class="stat-box" data-tooltip="میانگین وزنی وضعیت فروش فعالین بازار بر اساس حجم ۷ روزه">
+                <h3>OI فروش</h3>
+                <p id="sellOI" class="stat-value">...</p>
+                <p id="sellChange" class="stat-change">...</p>
+            </div>
+
+            <!-- خالص OI -->
+            <div class="stat-box" data-tooltip="خالص جریان ورود و خروج پول حقیقی به بازار؛ مثبت یعنی ورود، منفی یعنی خروج">
+                <h3>خالص OI</h3>
+                <p id="netOI" class="stat-value">...</p>
+                <p id="netChange" class="stat-change">...</p>
+            </div>
+
+            <!-- روند کلی -->
+            <div class="stat-box" data-tooltip="جهت کلی روند بازار بر اساس میانگین متحرک خالص OI در کل روزهای قابل نمایش">
+                <h3>روند کلی بازار</h3>
+                <p id="trend" class="stat-value">...</p>
+                <p id="trendInfo" class="stat-info">بر اساس 0 روز</p>
+            </div>
+        </section>
+
+        <section class="chart-section">
+            <canvas id="oiChart"></canvas>
+        </section>
+    </div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+     
+</body>
+</html>
